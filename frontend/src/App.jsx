@@ -8,6 +8,7 @@ import Checkout from './pages/Checkout';
 import PaymentSuccess from './pages/PaymentSuccess';
 import Orders from './pages/Orders';
 import Subscriptions from './pages/Subscriptions';
+import SavingsDashboard from './pages/SavingsDashboard';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import ChatAgentWidget from './components/ChatAgentWidget';
@@ -27,12 +28,12 @@ function App() {
                 <Route path="/payment/success" element={<PaymentSuccess />} />
                 <Route path="/orders" element={<Orders />} />
                 <Route path="/subscriptions" element={<Subscriptions />} />
+                <Route path="/savings" element={<SavingsDashboard />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Register />} />
               </Routes>
-              
-              <ChatAgentWidget />
             </main>
+            <ChatAgentWidget />
           </div>
         </Router>
       </CartProvider>

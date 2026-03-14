@@ -1,5 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { analyzePayment } from '../services/api';
+import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from 'recharts';
 import {
   Zap, CreditCard, Smartphone, Wallet, TrendingDown,
   ChevronDown, ChevronUp, Sparkles, BadgeCheck, Lightbulb, Loader2
@@ -27,13 +28,14 @@ function getColors(provider) {
   return bankColors[provider] || { bg: 'bg-gray-50', border: 'border-gray-200', text: 'text-gray-700', accent: '#6b7280' };
 }
 
-export default function SmartPayPanel({ cartItems, cartTotal, onPaymentSelect }) {
+export default function SmartPayPanel({ cartItems, cartTotal, onPaymentSelect, autoPay = false }) {
   const [analysis, setAnalysis] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [showAll, setShowAll] = useState(false);
   const [selectedMethod, setSelectedMethod] = useState(null);
   const [analyzingStep, setAnalyzingStep] = useState(0);
+  const autoPayFired = useRef(false);
 
   const analyzeSteps = [
     'Fetching your payment methods...',
@@ -74,6 +76,17 @@ export default function SmartPayPanel({ cartItems, cartTotal, onPaymentSelect })
 
     return () => clearInterval(interval);
   }, [cartItems, cartTotal]);
+
+  // Auto-pay: once analysis is ready and autoPay flag is set, auto-click the best option.
+  // Uses a ref (not state) to avoid re-render → cleanup → timer-cleared loop.
+  useEffect(() => {
+    if (autoPay && analysis && !autoPayFired.current && !loading) {
+      autoPayFired.current = true;
+      setTimeout(() => {
+        onPaymentSelect(analysis.recommendation);
+      }, 3000);
+    }
+  }, [autoPay, analysis, loading]); // intentionally omit onPaymentSelect to avoid re-trigger
 
   if (loading) {
     return (
@@ -226,6 +239,37 @@ export default function SmartPayPanel({ cartItems, cartTotal, onPaymentSelect })
             )}
           </div>
         )}
+
+        {/* Savings Comparison Chart */}
+        <div className="bg-white/90 rounded-lg p-4 mb-6">
+          <h4 className="text-sm font-semibold text-gray-700 mb-4">Savings Comparison</h4>
+          <div className="h-40 w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart
+                data={[...analysis.all_options].sort((a, b) => b.savings.total_savings - a.savings.total_savings).map(opt => ({
+                  name: opt.payment_method.provider,
+                  savings: opt.savings.total_savings,
+                  isBest: opt.payment_method.id === best.payment_method.id
+                }))}
+                margin={{ top: 0, right: 0, left: -20, bottom: 0 }}
+              >
+                <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 11, fill: '#6b7280' }} />
+                <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 11, fill: '#6b7280' }} tickFormatter={(value) => `₹${value}`} />
+                <Tooltip
+                  cursor={{ fill: 'transparent' }}
+                  contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
+                  formatter={(value) => [`₹${value}`, 'Savings']}
+                  labelStyle={{ color: '#374151', fontWeight: 600, marginBottom: '4px' }}
+                />
+                <Bar dataKey="savings" radius={[4, 4, 0, 0]} maxBarSize={40}>
+                  {[...analysis.all_options].sort((a, b) => b.savings.total_savings - a.savings.total_savings).map((entry, index) => (
+                    <Cell key={`cell-${index}`} fill={index === 0 ? '#10b981' : '#e5e7eb'} />
+                  ))}
+                </Bar>
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
 
         {/* Pay Button */}
         <button

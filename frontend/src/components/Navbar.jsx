@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ShoppingCart, Zap, Package, Repeat, User, LogOut, Bot } from 'lucide-react';
+import { ShoppingCart, Zap, Package, Repeat, User, LogOut, Bot, TrendingDown } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import AISettingsModal from './AISettingsModal';
@@ -35,6 +35,10 @@ export default function Navbar() {
                 <Link to="/subscriptions" className="flex items-center gap-1 text-gray-600 hover:text-gray-900 text-sm font-medium">
                   <Repeat className="w-4 h-4" />
                   Subscriptions
+                </Link>
+                <Link to="/savings" className="flex items-center gap-1 text-gray-600 hover:text-gray-900 text-sm font-medium">
+                  <TrendingDown className="w-4 h-4" />
+                  Savings
                 </Link>
                 <button 
                   onClick={() => setIsSettingsOpen(true)}

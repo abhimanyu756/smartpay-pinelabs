@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { ShoppingBag, ArrowLeft, Loader2, XCircle, Repeat } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
@@ -16,15 +16,21 @@ function getSubConfig(productId) {
 
 export default function Checkout() {
   const { cartItems, cartTotal, cartCount, fetchCart, clearCartItems } = useCart();
-  const { user } = useAuth();
+  const { user, isLoggedIn } = useAuth();
   const [processing, setProcessing] = useState(false);
   const [paymentError, setPaymentError] = useState(null);
   const [lastRecommendation, setLastRecommendation] = useState(null);
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const isAutoPay = searchParams.get('auto') === '1';
 
   useEffect(() => {
+    if (!isLoggedIn) {
+      navigate('/login');
+      return;
+    }
     fetchCart();
-  }, [fetchCart]);
+  }, [fetchCart, isLoggedIn, navigate]);
 
   // Find subscription items in cart
   const subscriptionItems = cartItems.filter(item => getSubConfig(item.id));
@@ -283,6 +289,7 @@ export default function Checkout() {
                   cartItems={regularItems.length > 0 ? regularItems : cartItems}
                   cartTotal={regularItems.length > 0 ? regularItems.reduce((sum, i) => sum + Number(i.subtotal), 0) : cartTotal}
                   onPaymentSelect={handlePaymentSelect}
+                  autoPay={isAutoPay}
                 />
               )}
             </>

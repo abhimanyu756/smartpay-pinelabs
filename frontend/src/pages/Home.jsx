@@ -10,7 +10,12 @@ const categories = [
   { key: 'chicken', label: 'Frozen Chicken' },
   { key: 'paneer', label: 'High Protein Paneer' },
   { key: 'yogurt', label: 'Greek Yogurt' },
-  { key: 'meals', label: 'Protein Meals' }
+  { key: 'meals', label: 'Protein Meals' },
+  { key: 'protein_powder', label: 'Protein Powder' },
+  { key: 'creatine', label: 'Creatine' },
+  { key: 'fish_oil', label: 'Fish Oil' },
+  { key: 'vitamins', label: 'Vitamins' },
+  { key: 'vegetables', label: 'Fresh Vegetables' }
 ];
 
 export default function Home() {

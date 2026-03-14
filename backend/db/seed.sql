@@ -12,7 +12,7 @@ INSERT INTO products (name, description, price, category, merchant_name, image_u
 
 ('Chocolate Peanut Butter Protein Oats - 500g',
 'Ingredients: Steel Cut Oats (55%), Peanut Butter Powder (15%), Whey Protein Concentrate (15%), Cocoa Powder (8%), Dark Chocolate Chips (5%), Stevia (2%). Per 100g: Protein 32g | Carbs 45g | Fat 12g | Fiber 7g | Calories 420 kcal. Rich in Omega-3. Keto-friendly option.',
-449.00, 'oats', 'The Whole Truth', 'https://images.unsplash.com/photo-1590080876351-941da357a4e4?w=400'),
+449.00, 'oats', 'The Whole Truth', 'https://m.media-amazon.com/images/I/71XmGv42+SL._SX679_.jpg'),
 
 ('Masala Oats with Soy Protein - 500g',
 'Ingredients: Instant Oats (60%), Soy Protein Chunks (18%), Dehydrated Vegetables (Onion, Tomato, Peas, Carrot - 10%), Spice Mix (Turmeric, Cumin, Coriander, Red Chili - 7%), Rock Salt (3%), Curry Leaves (2%). Per 100g: Protein 24g | Carbs 48g | Fat 6g | Fiber 8g | Calories 350 kcal. Vegan. Ready in 3 minutes.',
@@ -64,7 +64,52 @@ INSERT INTO products (name, description, price, category, merchant_name, image_u
 
 ('Chicken Keema with Brown Rice - 400g',
 'Ingredients: Minced Chicken Breast (40%), Cooked Brown Rice (30%), Onion (8%), Tomato Puree (6%), Green Peas (5%), Ginger-Garlic Paste (3%), Spice Mix (Coriander, Cumin, Garam Masala, Turmeric - 3%), Mustard Oil (2%), Fresh Coriander (1.5%), Green Chili (1%), Salt (0.5%). Per serving (400g): Protein 44g | Carbs 40g | Fat 10g | Fiber 5g | Calories 430 kcal. High protein Indian comfort food.',
-379.00, 'meals', 'FreshMenu', 'https://images.unsplash.com/photo-1512058564366-18510be2db19?w=400');
+379.00, 'meals', 'FreshMenu', 'https://images.unsplash.com/photo-1512058564366-18510be2db19?w=400'),
+
+-- PROTEIN POWDER
+('Gold Standard 100% Whey Protein - 907g (Double Rich Chocolate)',
+'Ingredients: Protein Blend (Whey Protein Isolate, Whey Protein Concentrate, Whey Peptides), Cocoa (Processed with Alkali), Natural and Artificial Flavor, Lecithin, Creamer (Sunflower Oil, Maltodextrin, Modified Food Starch, Dipotassium Phosphate, Tricalcium Phosphate, Tocopherols), Salt, Acesulfame Potassium, Aminogen, Sucralose, Lactase. Per serving (30.4g): Protein 24g | Carbs 3g | Fat 1g | BCAAs 5.5g | Calories 120 kcal.',
+3299.00, 'protein_powder', 'Optimum Nutrition', 'https://m.media-amazon.com/images/I/716uWc204VL._SX679_.jpg'),
+
+('Biozyme Performance Whey Protein - 1kg (Magical Mango)',
+'Ingredients: Whey Protein Concentrate, Whey Protein Isolate, Cocoa Powder, Nature Identical Flavoring Substances, Sodium Chloride, Sweetener (INS 955), DigeZyme® (Multi-Enzyme Complex). Per serving (36g): Protein 25g | Carbs 3g | Fat 1.5g | Calories 130 kcal. Enhanced protein absorption.',
+2499.00, 'protein_powder', 'MuscleBlaze', 'https://m.media-amazon.com/images/I/61NlJ0qf5UL._SX679_.jpg'),
+
+-- CREATINE
+('CreAPure Creatine Monohydrate - 250g (Unflavored)',
+'Ingredients: 100% Creapure® (Creatine Monohydrate). Per serving (3g): Creatine Monohydrate 3g. Enhances physical performance in successive bursts of short-term, high-intensity exercise. 100% pure, vegan, and dope-free.',
+1199.00, 'creatine', 'MuscleBlaze', 'https://m.media-amazon.com/images/I/613J9y1W8WL._SX679_.jpg'),
+
+('Micronized Creatine Powder - 250g (Unflavored)',
+'Ingredients: Creatine Monohydrate. Per serving (3g): Creatine Monohydrate 3g. Supports muscle size, strength, and power when combined with high-intensity activities.',
+999.00, 'creatine', 'Optimum Nutrition', 'https://m.media-amazon.com/images/I/61X-c9Q0FQL._SX679_.jpg'),
+
+-- FISH OIL
+('Omega 3 Fish Oil 1000mg (60 Capsules)',
+'Ingredients: Omega-3 Fatty Acids (EPA 180mg, DHA 120mg), Gelatin, Glycerin, Purified Water. Contains Fish (Anchovy, Mackerel, Sardine). Aids in joint health, improves cardiovascular function, and supports eye and brain health.',
+749.00, 'fish_oil', 'WOW Life Science', 'https://m.media-amazon.com/images/I/71uV6WMBb-L._SX679_.jpg'),
+
+('Salmon Omega 3 Fish Oil - 60 Softgels',
+'Ingredients: Salmon Oil Source (Omega-3 300mg - EPA 180mg, DHA 120mg). Helps reduce inflammation, supports joint mobility, and maintains healthy skin. Molecularly distilled for high purity.',
+599.00, 'fish_oil', 'HK Vitals', 'https://m.media-amazon.com/images/I/61r5b-N144L._SX679_.jpg'),
+
+-- VITAMINS
+('Supradyn Daily Multivitamin (15 Tablets)',
+'Ingredients: 12 Vitamins (A, C, D, E, B1, B2, B6, B12, Niacinamide, Folic Acid, Pantothenic Acid, Biotin), 5 Trace Elements (Iron, Zinc, Copper, Manganese, Molybdenum), 2 Minerals (Calcium, Phosphorus), 1 Amino Acid. Boosts energy and immunity.',
+65.00, 'vitamins', 'Supradyn', 'https://m.media-amazon.com/images/I/61UvJ+d2DML._SX679_.jpg'),
+
+('Multivitamin for Men & Women with Zinc & Vitamin C (60 Tablets)',
+'Ingredients: Vitamins A, C, D, E, B-Complex, Calcium, Magnesium, Zinc, Iron, Biotin, Ginseng Extract, Ginkgo Biloba Extract. Supports daily energy balance, bone health, and immune system.',
+449.00, 'vitamins', 'HealthKart', 'https://m.media-amazon.com/images/I/61+D6w720+L._SX679_.jpg'),
+
+-- FRESH VEGETABLES
+('Fresh Broccoli - 500g',
+'Fresh green broccoli packed with vitamins K and C, folic acid, potassium, and fiber. Sourced straight from local farms.',
+89.00, 'vegetables', 'FreshPick', 'https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?w=400'),
+
+('Farm Fresh Bell Peppers - Red & Yellow (500g)',
+'Crisp, sweet bell peppers in vibrant red and yellow colors. Rich in antioxidants and vitamin C.',
+99.00, 'vegetables', 'FreshPick', 'https://images.unsplash.com/photo-1563514227147-6d2ff665a6a0?w=400');
 
 -- ============================================
 -- PAYMENT METHODS (for demo user_id = 1)

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Trash2, ShoppingBag, ArrowRight, Minus, Plus, Repeat, X as XIcon } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { useAuth } from '../context/AuthContext';
 
 // Helper to get subscription config for a product
 function getSubConfig(productId) {
@@ -17,6 +18,7 @@ function removeSubConfig(productId) {
 
 export default function CartPage() {
   const { cartItems, cartTotal, cartCount, fetchCart, removeFromCart, updateQuantity, clearCartItems } = useCart();
+  const { isLoggedIn } = useAuth();
   const navigate = useNavigate();
   const [, forceUpdate] = useState(0);
 
@@ -167,10 +169,10 @@ export default function CartPage() {
           </p>
         </div>
         <button
-          onClick={() => navigate('/checkout')}
+          onClick={() => navigate(isLoggedIn ? '/checkout' : '/login?redirect=/checkout')}
           className="w-full bg-emerald-600 text-white py-3 rounded-lg font-semibold text-lg hover:bg-emerald-700 transition-colors flex items-center justify-center gap-2 cursor-pointer"
         >
-          Proceed to Checkout
+          {isLoggedIn ? 'Proceed to Checkout' : 'Login to Checkout'}
           <ArrowRight className="w-5 h-5" />
         </button>
       </div>
